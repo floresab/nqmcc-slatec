@@ -62,8 +62,7 @@ set -u # error on use of undefined variable
 
 case $MACHINE in
   gnu)
-  #CMK_FC=${CMK_FC:-"gfortran-15.1"}
-  CMK_FC=${CMK_FC:-"mpif90"}
+  CMK_FC=${CMK_FC:-"gfortran"}
   CMK_FLAG="-cpp -O3 -ffree-line-length-512 -fbacktrace -fcheck=all -fallow-invalid-boz"
   ;;
   intel)
