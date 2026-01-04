@@ -17,3 +17,9 @@ add_library(SLATEC  slatec-nqmcc.f)
 if(NOT DEFINED SLATEC_MASTER_PROJECT)
   set(SLATEC_MASTER_PROJECT OFF)
 endif()
+
+if(SLATEC_MASTER_PROJECT)
+  add_executable(dbesi test-dbesi.f90)
+  target_link_libraries(dbesi PUBLIC SLATEC)
+endif()
+

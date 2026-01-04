@@ -29,7 +29,6 @@ PREFIX="$(pwd)/build"
 MACHINE="gnu"
 DEBUG=""
 VERBOSE=""
-PHI_R4=0
 while [ "$1" != "" ]; do
   PARAM=$(echo "$1" | awk -F= '{print $1}')
   VALUE=$(echo "$1" | awk -F= '{print $2}')
@@ -63,9 +62,9 @@ set -u # error on use of undefined variable
 
 case $MACHINE in
   gnu)
-  CMK_FC=${CMK_FC:-"gfortran-15.1"}
-  #CMK_FC=${CMK_FC:-"gfortran"}
-  CMK_FLAG="-cpp -O3 -ffree-line-length-512 -fbacktrace -fcheck=all"
+  #CMK_FC=${CMK_FC:-"gfortran-15.1"}
+  CMK_FC=${CMK_FC:-"mpif90"}
+  CMK_FLAG="-cpp -O3 -ffree-line-length-512 -fbacktrace -fcheck=all -fallow-invalid-boz"
   ;;
   intel)
   CMK_FC=${CMK_FC:-"ifx"}
@@ -89,4 +88,4 @@ CMK_FLAG=${CMK_FLAG}" ${DEBUG} ${VERBOSE}"
 #buildit
 cmake -S . -B ${PREFIX} -DCMAKE_Fortran_COMPILER=${CMK_FC}  \
                         -DCMAKE_Fortran_FLAGS="${CMK_FLAG}"\
-                        -DCOULCC_MASTER_PROJECT="ON"\
+                        -DSLATEC_MASTER_PROJECT="ON"\
